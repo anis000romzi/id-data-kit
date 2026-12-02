@@ -1,0 +1,73 @@
+{
+  "name": "id-data-kit",
+  "version": "1.0.0",
+  "description": "Indonesian data toolkit: Rupiah, NIK, NPWP, phone numbers, terbilang and region (wilayah) lookups",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./wilayah": {
+      "import": {
+        "types": "./dist/wilayah/index.d.ts",
+        "default": "./dist/wilayah/index.js"
+      },
+      "require": {
+        "types": "./dist/wilayah/index.d.cts",
+        "default": "./dist/wilayah/index.cjs"
+      }
+    },
+    "./nik": {
+      "import": {
+        "types": "./dist/nik/index.d.ts",
+        "default": "./dist/nik/index.js"
+      },
+      "require": {
+        "types": "./dist/nik/index.d.cts",
+        "default": "./dist/nik/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "NOTICE.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "build:wilayah": "node scripts/build-wilayah.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "indonesia",
+    "nik",
+    "npwp",
+    "rupiah",
+    "terbilang",
+    "wilayah"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "idn-area-data": "^4.0.1",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
